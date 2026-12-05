@@ -1,0 +1,25 @@
+# Render Blueprint: one free Node web service that serves the GraphQL API and the
+# built React pages. Nothing is deployed until you apply the Blueprint on Render
+# (New > Blueprint).
+#
+# The database is embedded Postgres (PGlite) on the free, ephemeral disk, so the
+# demo data is re-seeded after every restart or redeploy.
+services:
+  - type: web
+    name: record-merge
+    runtime: node
+    plan: free
+    # Dev dependencies are needed to build; NODE_ENV defaults to production at run time.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node dist/server/main.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      # Turns on Secure cookies.
+      - key: PUBLIC_URL
+        value: https://record-merge.onrender.com
+      - key: SEED_DEMO
+        value: "true"
+      - key: LOG_LEVEL
+        value: info
