@@ -7,12 +7,6 @@ A hiking club's member roster that finds duplicate people and merges them safely
 
 ![Two records of one person, compared side by side before merging](docs/screenshots/compare.png)
 
-> **About this screenshot.** It shows the seeded demo data. To take it again after a
-> design change: run `npm run demo`, open <http://localhost:4100>, choose "Continue
-> as volunteer", open **Duplicates**, press **Compare** on the Katarzyna Wolska pair,
-> set the browser window to 1280 × 800, and save the visible page as
-> `docs/screenshots/compare.png`.
-
 Record Merge is a portfolio demo, not a product. Everything in it is fictional: the
 clubs, the people and their details.
 
@@ -134,6 +128,13 @@ with an installed Chrome instead: `PW_CHANNEL=chrome npm run test:e2e`.
 ## Author
 
 Nawfal Imran · [GitHub](https://github.com/Nawfaldev19) · [LinkedIn](https://www.linkedin.com/in/nawfal-imran-886b13218)
+
+<details>
+<summary>Recapturing the screenshot</summary>
+
+The screenshot shows the seeded demo data. Run `npm run demo`, open <http://localhost:4100>, choose "Continue as volunteer", open **Duplicates**, press **Compare** on the Katarzyna Wolska pair, set the browser window to 1280 × 800, and save the visible page as `docs/screenshots/compare.png`.
+
+</details>
 
 ## License
 
