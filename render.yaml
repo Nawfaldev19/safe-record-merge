@@ -2,8 +2,10 @@
 # built React pages. Nothing is deployed until you apply the Blueprint on Render
 # (New > Blueprint).
 #
-# The database is embedded Postgres (PGlite) on the free, ephemeral disk, so the
-# demo data is re-seeded after every restart or redeploy.
+# The database is a free Neon Postgres project of its own (the app creates two
+# cluster-wide roles, so it must not share a Neon project with another app). Paste
+# its direct connection string when Render asks for DATABASE_URL. The embedded
+# database (PGlite) needs over 1 GB of memory, more than the free 512 MB instance.
 services:
   - type: web
     name: record-merge
@@ -19,6 +21,9 @@ services:
       # Turns on Secure cookies.
       - key: PUBLIC_URL
         value: https://record-merge.onrender.com
+      # Neon connection string (direct, not pooled), ending in ?sslmode=require
+      - key: DATABASE_URL
+        sync: false
       - key: SEED_DEMO
         value: "true"
       - key: LOG_LEVEL

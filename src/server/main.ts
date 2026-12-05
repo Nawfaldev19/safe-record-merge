@@ -10,11 +10,11 @@ async function main(): Promise<void> {
   const config = loadConfig();
   const logger = createLogger(config.LOG_LEVEL);
 
-  if (config.DATA_DIR !== 'memory') {
+  if (!config.DATABASE_URL && config.DATA_DIR !== 'memory') {
     await mkdir(path.dirname(path.resolve(config.DATA_DIR)), { recursive: true });
   }
   const deps = await createDeps({
-    dataDir: config.DATA_DIR,
+    dataDir: config.DATABASE_URL ?? config.DATA_DIR,
     sessionTtlHours: config.SESSION_TTL_HOURS,
   });
 

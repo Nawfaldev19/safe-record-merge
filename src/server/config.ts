@@ -4,6 +4,11 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65535).default(4100),
   PUBLIC_URL: z.url().default('http://localhost:4100'),
   DATA_DIR: z.string().min(1).default('.data/pglite'),
+  // Optional Postgres server; when set it is used instead of the embedded database.
+  DATABASE_URL: z
+    .string()
+    .regex(/^postgres(ql)?:\/\//, 'must be a postgres:// URL')
+    .optional(),
   SEED_DEMO: z
     .enum(['true', 'false'])
     .default('true')
